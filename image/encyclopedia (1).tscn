@@ -1,0 +1,107 @@
+[gd_scene format=3 uid="uid://dtdxkfmaaptoc"]
+
+[ext_resource type="Script" uid="uid://4ifo5q3rbx2n" path="res://encyclopedia.gd" id="1_5lhph"]
+
+[node name="Encyclopedia" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_5lhph")
+
+[node name="BG" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.08, 0.08, 0.12, 1.0)
+
+[node name="Panel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 40.0
+offset_top = 30.0
+offset_right = -40.0
+offset_bottom = -30.0
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBox_Main" type="VBoxContainer" parent="Panel/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="HBox_Title" type="HBoxContainer" parent="Panel/MarginContainer/VBox_Main"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Panel/MarginContainer/VBox_Main/HBox_Title"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "📖  유물 도감"
+theme_override_font_sizes/font_size = 28
+
+[node name="Button_Close" type="Button" parent="Panel/MarginContainer/VBox_Main/HBox_Title"]
+layout_mode = 2
+custom_minimum_size = Vector2(80, 36)
+text = "✕ 닫기"
+theme_override_font_sizes/font_size = 16
+
+[node name="HSep" type="HSeparator" parent="Panel/MarginContainer/VBox_Main"]
+layout_mode = 2
+
+[node name="HBox_Content" type="HBoxContainer" parent="Panel/MarginContainer/VBox_Main"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 16
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Panel/MarginContainer/VBox_Main/HBox_Content"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.2
+custom_minimum_size = Vector2(200, 0)
+
+[node name="VBox_List" type="VBoxContainer" parent="Panel/MarginContainer/VBox_Main/HBox_Content/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="VSep" type="VSeparator" parent="Panel/MarginContainer/VBox_Main/HBox_Content"]
+layout_mode = 2
+
+[node name="VBox_Detail" type="VBoxContainer" parent="Panel/MarginContainer/VBox_Main/HBox_Content"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 2.5
+theme_override_constants/separation = 10
+
+[node name="Texture_Artifact" type="TextureRect" parent="Panel/MarginContainer/VBox_Main/HBox_Content/VBox_Detail"]
+layout_mode = 2
+size_flags_vertical = 3
+custom_minimum_size = Vector2(0, 260)
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Label_Name" type="Label" parent="Panel/MarginContainer/VBox_Main/HBox_Content/VBox_Detail"]
+layout_mode = 2
+text = "건물을 선택하세요"
+theme_override_font_sizes/font_size = 24
+
+[node name="Label_Period" type="Label" parent="Panel/MarginContainer/VBox_Main/HBox_Content/VBox_Detail"]
+layout_mode = 2
+text = ""
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.7, 0.85, 1.0, 1.0)
+
+[node name="Label_Desc" type="Label" parent="Panel/MarginContainer/VBox_Main/HBox_Content/VBox_Detail"]
+layout_mode = 2
+text = ""
+theme_override_font_sizes/font_size = 15
+autowrap_mode = 3

@@ -1,0 +1,103 @@
+[gd_scene format=3 uid="uid://dmn1oqbt0wibl"]
+
+[ext_resource type="Script" uid="uid://bflso85pt1ny7" path="res://game_main.gd" id="1_5nxxm"]
+[ext_resource type="PackedScene" uid="uid://dtx2hc4npigx1" path="res://card.tscn" id="2_c3is6"]
+[ext_resource type="Texture2D" uid="uid://34wabldymu7x" path="res://image/front_0_bongwan.png" id="3_i0otx"]
+[ext_resource type="Texture2D" uid="uid://di6qx0ckwdq5n" path="res://image/front_1_haengso.png" id="4_ddujn"]
+[ext_resource type="Texture2D" uid="uid://c2vxhgbk0r17q" path="res://image/front_2_adams.png" id="5_cn2jk"]
+[ext_resource type="Texture2D" uid="uid://c3lc20gfq45ej" path="res://image/front_3_dongsan.png" id="6_voiyr"]
+[ext_resource type="Texture2D" uid="uid://baohxqwr2w1km" path="res://image/front_4_osan.png" id="7_1selp"]
+[ext_resource type="Texture2D" uid="uid://cyxuxwn64dex" path="res://image/front_8_artcenter.png" id="9_ch74d"]
+[ext_resource type="Texture2D" uid="uid://dsdir8561w0vy" path="res://image/front_7_hanhack.png" id="10_kr8vk"]
+[ext_resource type="AudioStream" uid="uid://dbm5jlw1f1vrq" path="res://488683__akirawakira__nostalgic-childhood-grand-piano.mp3" id="12_ch74d"]
+[ext_resource type="Texture2D" uid="uid://nyx440mt3ytk" path="res://image/front_9_hospital.png" id="12_wh1n5"]
+[ext_resource type="Texture2D" uid="uid://dkc7atdq0f0lv" path="res://image/back_card.png" id="13_dn8w7"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_yji0c"]
+load_path = "res://.godot/imported/front_5_nocheon.png-c3f215c53cf3fea2e2920e521e0e76b2.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_ddujn"]
+load_path = "res://.godot/imported/front_6_meyonggyo.png-0eb12ee726a9f9858e68c253a181fe0c.ctex"
+
+[node name="GameMain" type="Control" unique_id=2029382385]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_5nxxm")
+card_scene = ExtResource("2_c3is6")
+front_textures = Array[Texture2D]([ExtResource("3_i0otx"), ExtResource("4_ddujn"), ExtResource("5_cn2jk"), ExtResource("6_voiyr"), ExtResource("7_1selp"), SubResource("CompressedTexture2D_yji0c"), SubResource("CompressedTexture2D_ddujn"), ExtResource("10_kr8vk"), ExtResource("9_ch74d"), ExtResource("12_wh1n5")])
+back_texture = ExtResource("13_dn8w7")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=466434396]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Margin_HUD" type="MarginContainer" parent="VBoxContainer" unique_id=206067281]
+layout_mode = 2
+
+[node name="HBox_HUD" type="HBoxContainer" parent="VBoxContainer/Margin_HUD" unique_id=1410814957]
+layout_mode = 2
+
+[node name="Label_User" type="Label" parent="VBoxContainer/Margin_HUD/HBox_HUD" unique_id=646015971]
+layout_mode = 2
+
+[node name="Spacer1" type="Control" parent="VBoxContainer/Margin_HUD/HBox_HUD" unique_id=1088176863]
+layout_mode = 2
+
+[node name="Label_Time" type="Label" parent="VBoxContainer/Margin_HUD/HBox_HUD" unique_id=561306879]
+layout_mode = 2
+
+[node name="Spacer2" type="Control" parent="VBoxContainer/Margin_HUD/HBox_HUD" unique_id=392220082]
+layout_mode = 2
+
+[node name="Label_Turns" type="Label" parent="VBoxContainer/Margin_HUD/HBox_HUD" unique_id=33517945]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Spacer3" type="Control" parent="VBoxContainer/Margin_HUD/HBox_HUD" unique_id=1073766779]
+layout_mode = 2
+
+[node name="Button_Settings" type="TextureButton" parent="VBoxContainer/Margin_HUD/HBox_HUD" unique_id=2045962455]
+layout_mode = 2
+
+[node name="Button_Close" type="TextureButton" parent="VBoxContainer/Margin_HUD/HBox_HUD" unique_id=1769353260]
+layout_mode = 2
+
+[node name="Margin_Grid" type="MarginContainer" parent="VBoxContainer" unique_id=1662624762]
+layout_mode = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="VBoxContainer/Margin_Grid" unique_id=280527252]
+layout_mode = 2
+
+[node name="GridContainer_Board" type="GridContainer" parent="VBoxContainer/Margin_Grid/CenterContainer" unique_id=147085763]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 20
+columns = 5
+
+[node name="GameTimer" type="Timer" parent="." unique_id=1854628968]
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1531201939]
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UI" unique_id=1183745844]
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/separation = 10
+
+[node name="ScoreLabel" type="Label" parent="UI/HBoxContainer" unique_id=558141757]
+layout_mode = 2
+
+[node name="TimeLabel" type="Label" parent="UI/HBoxContainer" unique_id=1673506119]
+layout_mode = 2
+
+[node name="HintButton" type="Button" parent="UI/HBoxContainer" unique_id=876250476]
+layout_mode = 2
+text = "힌트 (3)"
+
+[node name="BGM" type="AudioStreamPlayer" parent="." unique_id=300632451]
+stream = ExtResource("12_ch74d")
+autoplay = true
+
+[connection signal="pressed" from="UI/HBoxContainer/HintButton" to="." method="_on_hint_button_pressed"]

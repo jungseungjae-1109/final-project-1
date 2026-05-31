@@ -1,0 +1,106 @@
+[gd_scene format=3 uid="uid://brt85myqkkmcv"]
+
+[ext_resource type="Script" uid="uid://cy6cry35myh34" path="res://title_screen.gd" id="1_ak2if"]
+[ext_resource type="PackedScene" uid="uid://gtlhitbx4qqr" path="res://encyclopedia (1).tscn" id="2_05l2w"]
+[ext_resource type="Texture2D" uid="uid://beekmoxxfnd6r" path="res://Gemini_Generated_Image_3rtgth3rtgth3rtg.png" id="2_ig5kc"]
+[ext_resource type="AudioStream" uid="uid://dbm5jlw1f1vrq" path="res://488683__akirawakira__nostalgic-childhood-grand-piano.mp3" id="4_05l2w"]
+[ext_resource type="FontFile" uid="uid://bfq44jowrny2j" path="res://HanS_CalliHanRiver.ttf" id="4_hafda"]
+
+[node name="TitleScreen" type="Control" unique_id=335547849]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ak2if")
+encyclopedia_scene = ExtResource("2_05l2w")
+
+[node name="Texture_Background" type="TextureRect" parent="." unique_id=1738503635]
+layout_mode = 0
+offset_right = 1153.0
+offset_bottom = 646.0
+texture = ExtResource("2_ig5kc")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Canvas_UI" type="CanvasLayer" parent="." unique_id=1265725547]
+
+[node name="MarginContainer" type="MarginContainer" parent="Canvas_UI" unique_id=228104040]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -11.0
+offset_top = -54.0
+offset_right = -11.0
+offset_bottom = -54.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 60
+theme_override_constants/margin_top = 60
+theme_override_constants/margin_right = 60
+theme_override_constants/margin_bottom = 60
+
+[node name="HBox_Layout" type="HBoxContainer" parent="Canvas_UI/MarginContainer" unique_id=687141599]
+layout_mode = 2
+
+[node name="VBox_Left" type="VBoxContainer" parent="Canvas_UI/MarginContainer/HBox_Layout" unique_id=1817139017]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label_Title" type="Label" parent="Canvas_UI/MarginContainer/HBox_Layout/VBox_Left" unique_id=1693570641]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_hafda")
+theme_override_font_sizes/font_size = 50
+text = "계명대학교 행소박물관"
+
+[node name="Label_SubTitle" type="Label" parent="Canvas_UI/MarginContainer/HBox_Layout/VBox_Left" unique_id=622131171]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_hafda")
+theme_override_font_sizes/font_size = 40
+text = "유물 그림 맞추기
+"
+
+[node name="Spacer" type="Control" parent="Canvas_UI/MarginContainer/HBox_Layout/VBox_Left" unique_id=1381421188]
+layout_mode = 2
+
+[node name="HBox_Artifacts" type="HBoxContainer" parent="Canvas_UI/MarginContainer/HBox_Layout/VBox_Left" unique_id=1258724096]
+layout_mode = 2
+
+[node name="VBox_RightMenu" type="VBoxContainer" parent="Canvas_UI/MarginContainer/HBox_Layout" unique_id=1733615718]
+layout_mode = 2
+size_flags_vertical = 8
+
+[node name="Button_Start" type="Button" parent="Canvas_UI/MarginContainer/HBox_Layout/VBox_RightMenu" unique_id=1825205474]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(280, 60)
+layout_mode = 2
+text = "게임 시작"
+
+[node name="Button_Encyclopedia" type="Button" parent="Canvas_UI/MarginContainer/HBox_Layout/VBox_RightMenu" unique_id=1053902165]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(280, 60)
+layout_mode = 2
+text = "유물 도감"
+
+[node name="Button_Settings" type="Button" parent="Canvas_UI/MarginContainer/HBox_Layout/VBox_RightMenu" unique_id=652361053]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(280, 60)
+layout_mode = 2
+text = "게임 설정"
+
+[node name="Button_Quit" type="Button" parent="Canvas_UI/MarginContainer/HBox_Layout/VBox_RightMenu" unique_id=1342234650]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(280, 60)
+layout_mode = 2
+text = "종료"
+
+[node name="BGM" type="AudioStreamPlayer" parent="." unique_id=924580655]
+stream = ExtResource("4_05l2w")
+autoplay = true

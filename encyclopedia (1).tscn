@@ -1,0 +1,111 @@
+[gd_scene format=3 uid="uid://gtlhitbx4qqr"]
+
+[ext_resource type="Script" uid="uid://bkhdv5madl65y" path="res://encyclopedia_(1).gd" id="1_60ahi"]
+
+[node name="Encyclopedia" type="Control" unique_id=1224256492]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_right = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_60ahi")
+
+[node name="BG" type="ColorRect" parent="." unique_id=456040860]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.08, 0.08, 0.12, 1)
+
+[node name="Panel" type="PanelContainer" parent="." unique_id=512703068]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 40.0
+offset_top = 30.0
+offset_right = -40.0
+offset_bottom = -30.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel" unique_id=1474276050]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 16
+
+[node name="VBox_Main" type="VBoxContainer" parent="Panel/MarginContainer" unique_id=307125691]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="HBox_Title" type="HBoxContainer" parent="Panel/MarginContainer/VBox_Main" unique_id=242947069]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Panel/MarginContainer/VBox_Main/HBox_Title" unique_id=1270554191]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 28
+text = "📖  건물 도감 📖  "
+
+[node name="Button_Close" type="Button" parent="Panel/MarginContainer/VBox_Main/HBox_Title" unique_id=374596225]
+custom_minimum_size = Vector2(80, 36)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "✕ 닫기"
+
+[node name="HSep" type="HSeparator" parent="Panel/MarginContainer/VBox_Main" unique_id=1891064279]
+layout_mode = 2
+
+[node name="HBox_Content" type="HBoxContainer" parent="Panel/MarginContainer/VBox_Main" unique_id=426990366]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 16
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Panel/MarginContainer/VBox_Main/HBox_Content" unique_id=2130674735]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.2
+
+[node name="VBox_List" type="VBoxContainer" parent="Panel/MarginContainer/VBox_Main/HBox_Content/ScrollContainer" unique_id=1739288665]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="VSep" type="VSeparator" parent="Panel/MarginContainer/VBox_Main/HBox_Content" unique_id=1151492074]
+layout_mode = 2
+
+[node name="VBox_Detail" type="VBoxContainer" parent="Panel/MarginContainer/VBox_Main/HBox_Content" unique_id=907869455]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 2.5
+theme_override_constants/separation = 10
+
+[node name="Texture_Artifact" type="TextureRect" parent="Panel/MarginContainer/VBox_Main/HBox_Content/VBox_Detail" unique_id=1030109130]
+custom_minimum_size = Vector2(0, 260)
+layout_mode = 2
+size_flags_vertical = 3
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Label_Name" type="Label" parent="Panel/MarginContainer/VBox_Main/HBox_Content/VBox_Detail" unique_id=429794698]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "건물을 선택하세요"
+
+[node name="Label_Period" type="Label" parent="Panel/MarginContainer/VBox_Main/HBox_Content/VBox_Detail" unique_id=1932088302]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.85, 1, 1)
+theme_override_font_sizes/font_size = 17
+
+[node name="Label_Desc" type="Label" parent="Panel/MarginContainer/VBox_Main/HBox_Content/VBox_Detail" unique_id=1498492542]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+autowrap_mode = 3
